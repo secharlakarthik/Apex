@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="PulseMart — lightweight, responsive storefront demo with cart drawer." />
+
+  <title>PulseMart</title>
+
+  <!-- Performance hints -->
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    /* Minimal inline fallback for anything the truncated external CSS may miss */
+    .section{padding:26px 0}
+    .hero{padding:26px 0 12px}
+    .hero h1{margin:0 0 10px; font-size:clamp(28px,4vw,44px); letter-spacing:-.02em}
+    .hero p{margin:0; color:var(--muted); max-width:62ch; line-height:1.5}
+    .grid{display:grid; gap:14px}
+    .products{grid-template-columns:repeat(12,1fr)}
+    .card{grid-column:span 12}
+    @media (min-width: 740px){.card{grid-column:span 4}}
+    @media (min-width: 1020px){.card{grid-column:span 3}}
+    .card__imgwrap{position:relative; border-radius:16px; overflow:hidden; border:1px solid rgba(255,255,255,.10)}
+    .skeleton{background:rgba(255,255,255,.06); width:100%; padding-top:70%}
+    .card__img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+    .card__body{padding:12px 2px 0}
+    .card__title{font-weight:900; margin:0 0 6px}
+    .price{color:var(--muted); font-weight:800}
+    .row{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:10px}
+    .btn{border-radius:16px; border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.06); color:var(--text); padding:10px 12px; cursor:pointer; font-weight:800}
+    .btn:focus{outline:none; box-shadow:var(--focus)}
+    .btn.primary{background:linear-gradient(135deg, rgba(124,92,255,.25), rgba(33,212,253,.18)); border-color:rgba(33,212,253,.28)}
+    .filters{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+    .chips{display:flex; gap:8px; flex-wrap:wrap}
+    .chip{border-radius:999px; padding:8px 10px; border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.05); color:rgba(234,240,255,.86); cursor:pointer; font-weight:800; font-size:13px}
+    .chip.is-active{background:rgba(33,212,253,.16); border-color:rgba(33,212,253,.35)}
+    .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0}
+    .footer{padding:26px 0; color:var(--muted); font-size:13px}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="brand" aria-label="PulseMart">
+        <div class="brand__mark" aria-hidden="true"></div>
+        <div>
+          <div class="brand__name">PulseMart</div>
+          <div class="brand__tag">Fast • Responsive • Demo Store</div>
+        </div>
+      </div>
+
+      <nav class="nav__menu" aria-label="Primary">
+        <a class="nav__link" href="#products">Shop</a>
+        <a class="nav__link" href="#about">About</a>
+        <a class="nav__link" href="#contact">Contact</a>
+      </nav>
+
+      <div class="actions">
+        <div class="search">
+          <label class="sr-only" for="search">Search products</label>
+          <input id="search" type="search" placeholder="Search" autocomplete="off" />
+        </div>
+
+        <button id="cartBtn" class="iconbtn" type="button" aria-haspopup="dialog" aria-controls="cartDrawer">
+          Cart
+          <span id="cartBadge" class="badge" aria-label="Items in cart">0</span>
+        </button>
+      </div>
+
+      <button class="nav__toggle" id="navToggle" type="button" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false">
+        <span class="hamburger" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <h1>Shop the future of everyday essentials.</h1>
+        <p>PulseMart is a single-page demo built for performance: fewer requests, lazy-loaded images, and optimized cart rendering.</p>
+      </div>
+    </section>
+
+    <section class="section" id="products" aria-label="Products">
+      <div class="container">
+        <div class="filters" style="margin-bottom:14px">
+          <div class="chips" role="tablist" aria-label="Categories">
+            <button class="chip is-active" type="button" data-cat="all" role="tab" aria-selected="true">All</button>
+            <button class="chip" type="button" data-cat="tech" role="tab" aria-selected="false">Tech</button>
+            <button class="chip" type="button" data-cat="home" role="tab" aria-selected="false">Home</button>
+            <button class="chip" type="button" data-cat="sports" role="tab" aria-selected="false">Sports</button>
+          </div>
+          <div style="color:var(--muted); font-weight:800; margin-left:auto" id="resultsMeta">Loading…</div>
+        </div>
+
+        <div id="productGrid" class="grid products" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-label="About PulseMart">
+      <div class="container">
+        <h2 style="margin:0 0 10px; letter-spacing:-.01em">About</h2>
+        <p style="margin:0; color:var(--muted); line-height:1.6; max-width:75ch">
+          This project focuses on responsiveness and cross-browser-friendly interactions: keyboard accessibility, safe focus outlines, and touch-friendly controls.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-label="Contact">
+      <div class="container">
+        <h2 style="margin:0 0 10px; letter-spacing:-.01em">Contact</h2>
+        <p style="margin:0; color:var(--muted); line-height:1.6; max-width:75ch">
+          Replace this text with your own content. The UI is optimized for quick load and smooth scrolling.
+        </p>
+      </div>
+    </section>
+
+    <div class="footer">
+      <div class="container">
+        © <span id="year"></span> PulseMart — performance-first storefront demo.
+      </div>
+    </div>
+  </main>
+
+  <!-- Cart drawer -->
+  <aside id="cartDrawer" class="cart" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Shopping cart">
+    <div class="cart__header">
+      <div>
+        <div class="cart__title">Your Cart</div>
+        <div class="cart__subtitle" id="cartSubtitle">Add items to see them here.</div>
+      </div>
+      <button id="cartClose" class="iconbtn" type="button" aria-label="Close cart">✕</button>
+    </div>
+
+    <div class="cart__body">
+      <ul id="cartList" class="cart__list" aria-label="Cart items"></ul>
+    </div>
+
+    <div style="padding:14px 16px; border-top:1px solid rgba(255,255,255,.10)">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px">
+        <div style="color:var(--muted); font-weight:900">Total</div>
+        <div id="cartTotal" style="font-weight:900">₹0</div>
+      </div>
+      <button id="checkout" class="btn primary" type="button" style="width:100%">Checkout</button>
+      <div id="toast" role="status" aria-live="polite" style="margin-top:10px; color:var(--muted); font-size:13px"></div>
+    </div>
+  </aside>
+
+  <script>
+    // Lightweight, optimized app JS (no external requests)
+    const products = [
+      { id: 'p1', name: 'Aurora Wireless Headphones', price: 4999, cat: 'tech', img: 'https://images.unsplash.com/photo-1518441312694-6d5d1c1a0c4a?auto=format&fit=crop&w=900&q=70' },
+      { id: 'p2', name: 'Nebula Smart Lamp', price: 1299, cat: 'home', img: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=70' },
+      { id: 'p3', name: 'Pulse Fitness Band', price: 1799, cat: 'sports', img: 'https://images.unsplash.com/photo-1517963879433-6f7d03b0f8c3?auto=format&fit=crop&w=900&q=70' },
+      { id: 'p4', name: 'Atlas Mechanical Keyboard', price: 3499, cat: 'tech', img: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=900&q=70' },
+      { id: 'p5', name: 'Cozy Scent Diffuser', price: 899, cat: 'home', img: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=70' },
+      { id: 'p6', name: 'Summit Running Bottle', price: 549, cat: 'sports', img: 'https://images.unsplash.com/photo-1526401485004-2aa7bd2d1f4b?auto=format&fit=crop&w=900&q=70' },
+
+      { id: 'p7', name: 'Nova USB-C Hub', price: 999, cat: 'tech', img: 'https://images.unsplash.com/photo-1510557880182-3f6a4cf4f6f0?auto=format&fit=crop&w=900&q=70' },
+      { id: 'p8', name: 'Zen Ceramic Planter', price: 799, cat: 'home', img: 'https://images.unsplash.com/photo-1523413651479-597eb2da0ad6?auto=format&fit=crop&w=900&q=70' },
+      { id: 'p9', name: 'Momentum Yoga Mat', price: 1399, cat: 'sports', img: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=70' },
+      { id: 'p10', name: 'Orbit Desk Speaker', price: 2499, cat: 'tech', img: 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=900&q=70' },
+      { id: 'p11', name: 'Breeze Linen Throw', price: 1199, cat: 'home', img: 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=900&q=70' },
+      { id: 'p12', name: 'Titan Gym Gloves', price: 699, cat: 'sports', img: 'https://images.unsplash.com/photo-1599058949144-57b4f5fbb7b7?auto=format&fit=crop&w=900&q=70' }
+    ];
+
+    const els = {
+      grid: document.getElementById('productGrid'),
+      search: document.getElementById('search'),
+      resultsMeta: document.getElementById('resultsMeta'),
+      chips: Array.from(document.querySelectorAll('.chip[data-cat]')),
+      cartBtn: document.getElementById('cartBtn'),
+      drawer: document.getElementById('cartDrawer'),
+      cartClose: document.getElementById('cartClose'),
+      cartList: document.getElementById('cartList'),
+      cartBadge: document.getElementById('cartBadge'),
+      cartTotal: document.getElementById('cartTotal'),
+      cartSubtitle: document.getElementById('cartSubtitle'),
+      checkout: document.getElementById('checkout'),
+      toast: document.getElementById('toast'),
+      year: document.getElementById('year')
+    };
+
+    let state = {
+      cat: 'all',
+      q: '',
+      cart: new Map() // id -> {product, qty}
+    };
+
+    // Debounced search
+    function debounce(fn, wait){
+      let t;
+      return (...args)=>{ clearTimeout(t); t=setTimeout(()=>fn(...args), wait); };
+    }
+
+    function money(n){ return '₹' + n.toLocaleString('en-IN'); }
+
+    function filteredProducts(){
+      const q = state.q.trim().toLowerCase();
+      return products.filter(p => {
+        const catOk = state.cat === 'all' || p.cat === state.cat;
+        const qOk = !q || (p.name.toLowerCase().includes(q));
+        return catOk && qOk;
+      });
+    }
+
+    function cardHTML(p){
+      const safe = escapeHtml(p.name);
+      return `
+        <article class="card" data-id="${p.id}" aria-label="${safe}">
+          <div class="card__imgwrap">
+            <div class="skeleton" aria-hidden="true"></div>
+            <img
+              class="card__img"
+              alt="${safe}"
+              loading="lazy"
+              decoding="async"
+              fetchpriority="low"
+              src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+              data-src="${p.img}"
+              width="900" height="700"
+            />
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">${safe}</h3>
+            <div class="price">${money(p.price)}</div>
+            <div class="row">
+              <span style="color:var(--muted); font-weight:900; font-size:13px">${p.cat}</span>
+              <button class="btn primary" type="button" data-add="${p.id}">Add to cart</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderProducts(){
+      const list = filteredProducts();
+      els.resultsMeta.textContent = `${list.length} item${list.length===1?'':'s'}`;
+      els.grid.innerHTML = list.map(cardHTML).join('');
+      // After injecting DOM, set up image lazy loading
+      observeImages();
+    }
+
+    function observeImages(){
+      const imgs = els.grid.querySelectorAll('img[data-src]');
+      if (!('IntersectionObserver' in window)){
+        imgs.forEach(img => img.src = img.getAttribute('data-src'));
+        return;
+      }
+
+      const io = new IntersectionObserver((entries, observer)=>{
+        for (const e of entries){
+          if (!e.isIntersecting) continue;
+          const img = e.target;
+          img.src = img.getAttribute('data-src');
+          img.removeAttribute('data-src');
+          observer.unobserve(img);
+        }
+      }, { rootMargin: '200px 0px' });
+
+      imgs.forEach(img => io.observe(img));
+    }
+
+    function escapeHtml(s){
+      return String(s)
+        .replaceAll('&','&amp;')
+        .replaceAll('<','<')
+        .replaceAll('>','>')
+        .replaceAll('"','"')
+        .replaceAll("'",'&#039;');
+    }
+
+    function cartCount(){
+      let n = 0;
+      for (const item of state.cart.values()) n += item.qty;
+      return n;
+    }
+
+    function cartTotal(){
+      let total = 0;
+      for (const item of state.cart.values()) total += item.qty * item.product.price;
+      return total;
+    }
+
+    function openCart(){
+      els.drawer.classList.add('is-open');
+      els.drawer.setAttribute('aria-hidden', 'false');
+      els.cartClose.focus();
+      renderCart();
+    }
+
+    function closeCart(){
+      els.drawer.classList.remove('is-open');
+      els.drawer.setAttribute('aria-hidden', 'true');
+      els.cartBtn.focus();
+    }
+
+    function renderCart(){
+      const items = Array.from(state.cart.values());
+      els.cartBadge.textContent = String(cartCount());
+      els.cartTotal.textContent = money(cartTotal());
+
+      if (items.length === 0){
+        els.cartSubtitle.textContent = 'Add items to see them here.';
+        els.cartList.innerHTML = '<li style="color:var(--muted); font-weight:800; padding:10px 0">Cart is empty.</li>';
+        return;
+      }
+
+      els.cartSubtitle.textContent = 'Ready when you are.';
+
+      const frag = document.createDocumentFragment();
+      const html = items.map(({product, qty})=>{
+        return `
+          <li class="cartItem" data-id="${product.id}">
+            <img loading="lazy" decoding="async" width="56" height="56" alt="${escapeHtml(product.name)}" src="${product.img}">
+            <div class="cartItem__main">
+              <div class="cartItem__name">${escapeHtml(product.name)}</div>
+              <div class="cartItem__meta">${money(product.price)} • each</div>
+              <div class="cartItem__row">
+                <div class="qty" aria-label="Quantity">
+                  <button type="button" data-dec="${product.id}" aria-label="Decrease quantity">−</button>
+                  <span style="min-width:22px; text-align:center; font-weight:900">${qty}</span>
+                  <button type="button" data-inc="${product.id}" aria-label="Increase quantity">+</button>
+                </div>
+                <div style="font-weight:900">${money(product.price * qty)}</div>
+              </div>
+            </div>
+          </li>
+        `;
+      }).join('');
+
+      // Single injection reduces reflow
+      els.cartList.innerHTML = html;
+    }
+
+    function addToCart(id){
+      const product = products.find(p => p.id === id);
+      if (!product) return;
+      const existing = state.cart.get(id);
+      if (existing) existing.qty += 1;
+      else state.cart.set(id, { product, qty: 1 });
+      renderCart();
+      els.toast.textContent = 'Added to cart.';
+      clearTimeout(addToCart._t);
+      addToCart._t = setTimeout(()=> els.toast.textContent = '', 1200);
+    }
+
+    function changeQty(id, delta){
+      const item = state.cart.get(id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) state.cart.delete(id);
+      renderCart();
+    }
+
+    // Delegated handlers to avoid many listeners
+    els.grid.addEventListener('click', (e)=>{
+      const btn = e.target.closest('[data-add]');
+      if (btn) addToCart(btn.getAttribute('data-add'));
+    });
+
+    els.cartList.addEventListener('click', (e)=>{
+      const inc = e.target.closest('[data-inc]');
+      if (inc) return changeQty(inc.getAttribute('data-inc'), 1);
+      const dec = e.target.closest('[data-dec]');
+      if (dec) return changeQty(dec.getAttribute('data-dec'), -1);
+    });
+
+    els.cartBtn.addEventListener('click', openCart);
+    els.cartClose.addEventListener('click', closeCart);
+
+    // ESC + click outside
+    document.addEventListener('keydown', (e)=>{
+      if (e.key === 'Escape' && els.drawer.getAttribute('aria-hidden') === 'false') closeCart();
+    });
+
+    // Close cart by clicking backdrop area (if user taps outside drawer)
+    // Since drawer covers only right side, we keep it simple: no backdrop; just ESC/close.
+
+    // Checkout demo
+    els.checkout.addEventListener('click', ()=>{
+      if (state.cart.size === 0) {
+        els.toast.textContent = 'Your cart is empty.';
+        return;
+      }
+      els.toast.textContent = 'Checkout complete (demo).';
+      state.cart.clear();
+      renderCart();
+    });
+
+    // Category tabs
+    els.chips.forEach(chip => {
+      chip.addEventListener('click', ()=>{
+        els.chips.forEach(c=>{
+          c.classList.toggle('is-active', c === chip);
+          c.setAttribute('aria-selected', String(c === chip));
+        });
+        state.cat = chip.dataset.cat;
+        renderProducts();
+      });
+    });
+
+    els.search.addEventListener('input', debounce((e)=>{
+      state.q = e.target.value;
+      renderProducts();
+    }, 180));
+
+    // Initial render
+    els.year.textContent = new Date().getFullYear();
+    renderProducts();
+  </script>
+</body>
+</html>
+

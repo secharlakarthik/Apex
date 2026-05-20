@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 3 | Advanced CSS & JS Showcase</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="task3.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <span class="logo-icon">✨</span>
+                <span class="logo-text">AdvancedJS</span>
+            </a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#carousel" class="nav-link">Carousel</a></li>
+                <li><a href="#jokes" class="nav-link">Jokes API</a></li>
+                <li><a href="#features" class="nav-link">Features</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                <span class="sun-icon">☀️</span>
+                <span class="moon-icon">🌙</span>
+            </button>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Canvas for Particles -->
+    <canvas id="particles-canvas" class="particles-canvas"></canvas>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">Advanced <span class="highlight">CSS & JavaScript</span></h1>
+            <p class="hero-subtitle">Experience responsive design, 3D carousels, real-time API fetches, glassmorphism, and interactive particles.</p>
+            <div class="hero-buttons">
+                <a href="#carousel" class="btn btn-primary">View Carousel</a>
+                <a href="#jokes" class="btn btn-secondary">Get Jokes</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Carousel Section -->
+    <section class="section carousel-section" id="carousel">
+        <div class="container">
+            <div class="section-header slide-up">
+                <span class="section-tag">Interactive Component</span>
+                <h2 class="section-title">3D Image Carousel</h2>
+                <p class="section-desc">Smooth transitions, auto-rotate, touch swipe, responsive design.</p>
+            </div>
+            <div class="carousel-container slide-up">
+                <button class="carousel-prev" id="carouselPrev">&#8249;</button>
+                <div class="carousel-wrapper" id="carouselWrapper">
+                    <div class="carousel-track" id="carouselTrack">
+                        <!-- Images populated by JS -->
+                    </div>
+                </div>
+                <button class="carousel-next" id="carouselNext">&#8250;</button>
+                <div class="carousel-dots" id="carouselDots"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jokes API Section -->
+    <section class="section jokes-section" id="jokes">
+        <div class="container">
+            <div class="section-header slide-up">
+                <span class="section-tag">Real-Time Data</span>
+                <h2 class="section-title">Joke Generator API</h2>
+                <p class="section-desc">Fetch random jokes from official API with typewriter effect and sharing.</p>
+            </div>
+            <div class="jokes-wrapper slide-up">
+                <div class="joke-controls">
+                    <button id="fetchJokeBtn" class="btn btn-primary">Get New Joke</button>
+                    <button id="copyJokeBtn" class="btn btn-secondary" disabled>Copy Joke</button>
+                    <div class="loading-spinner" id="loadingSpinner"></div>
+                </div>
+                <div class="joke-card" id="jokeCard">
+                    <div class="joke-setup" id="jokeSetup">Click "Get New Joke" to start!</div>
+                    <div class="joke-punchline" id="jokePunchline"></div>
+                </div>
+                <div class="error-message" id="errorMessage"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section features-section" id="features">
+        <div class="container">
+            <div class="section-header slide-up">
+                <span class="section-tag">Technologies Used</span>
+                <h2 class="section-title">Advanced Features</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card slide-up">
+                    <div class="feature-icon">📱</div>
+                    <h3>Responsive Media Queries</h3>
+                    <p>Perfect on mobile, tablet, desktop with mobile-first approach.</p>
+                </div>
+                <div class="feature-card slide-up">
+                    <div class="feature-icon">🎠</div>
+                    <h3>3D Carousel</h3>
+                    <p>Touch swipe, auto-rotate, dot navigation with CSS transforms.</p>
+                </div>
+                <div class="feature-card slide-up">
+                    <div class="feature-icon">🌐</div>
+                    <h3>API Integration</h3>
+                    <p>Real-time fetch, loading states, error handling, typewriter animation.</p>
+                </div>
+                <div class="feature-card slide-up">
+                    <div class="feature-icon">✨</div>
+                    <h3>Glassmorphism & Particles</h3>
+                    <p>Modern glass effects, canvas particles, smooth animations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 AdvancedJS Showcase. Built with advanced CSS animations, JavaScript APIs, and responsive design.</p>
+        </div>
+    </footer>
+
+    <script src="task3.js"></script>
+</body>
+</html>

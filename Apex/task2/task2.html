@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Development Showcase | Contact, To-Do & Gallery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="task2.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <span class="logo-icon"></></span>
+                <span class="logo-text">DevShowcase</span>
+            </a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="#todo" class="nav-link">To-Do List</a></li>
+                <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                <li><a href="#features" class="nav-link">Features</a></li>
+            </ul>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">Master <span class="highlight">HTML, CSS & JS</span></h1>
+            <p class="hero-subtitle">A complete showcase of responsive design, form validation, dynamic DOM manipulation, and modern CSS layouts.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary">Contact Form</a>
+                <a href="#todo" class="btn btn-secondary">Try To-Do List</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="floating-card card-1">
+                <span class="card-icon">&#9993;</span>
+                <span>Valid Forms</span>
+            </div>
+            <div class="floating-card card-2">
+                <span class="card-icon">&#10003;</span>
+                <span>Dynamic Lists</span>
+            </div>
+            <div class="floating-card card-3">
+                <span class="card-icon">&#9638;</span>
+                <span>CSS Grid</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="section contact-section" id="contact">
+        <div class="container">
+            <div class="section-header slide-up">
+                <span class="section-tag">Get in Touch</span>
+                <h2 class="section-title">Contact Us</h2>
+                <p class="section-desc">Fill out the form below. All fields marked with * are required.</p>
+            </div>
+            <div class="contact-wrapper slide-up">
+                <div class="contact-info">
+                    <h3>Let's Connect</h3>
+                    <p>Have a project in mind or just want to say hello? We'd love to hear from you.</p>
+                    <ul class="info-list">
+                        <li><span class="info-icon">&#9733;</span> <strong>Address:</strong> 123 Web Dev Lane, Internet City</li>
+                        <li><span class="info-icon">&#9993;</span> <strong>Email:</strong> hello@devshowcase.com</li>
+                        <li><span class="info-icon">&#9742;</span> <strong>Phone:</strong> (555) 123-4567</li>
+                    </ul>
+                </div>
+                <form id="contactForm" class="contact-form" novalidate>
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                        <span class="error-message" id="nameError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                        <span class="error-message" id="emailError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number">
+                        <span class="error-message" id="phoneError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject *</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">Select a subject</option>
+                            <option value="general">General Inquiry</option>
+                            <option value="support">Technical Support</option>
+                            <option value="feedback">Feedback</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <span class="error-message" id="subjectError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" rows="4" placeholder="Enter your message" required></textarea>
+                        <span class="error-message" id="messageError"></span>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="newsletter" name="newsletter">
+                        <label for="newsletter">Subscribe to our newsletter</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+                    <div id="successMessage" class="success-message"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- To-Do List Section -->
+    <section class="section todo-section" id="todo">
+        <div class="container">
+            <div class="section-header slide-up">
+                <span class="section-tag">Task Manager</span>
+                <h2 class="section-title">Dynamic To-Do List</h2>
+                <p class="section-desc">Add, edit, and manage your tasks. Data is saved in your browser.</p>
+            </div>
+            <div class="todo-wrapper slide-up">
+                <div class="todo-header-bar">
+                    <h3><span class="todo-icon">&#10003;</span> My Tasks</h3>
+                    <p class="date" id="currentDate"></p>
+                </div>
+                <div class="todo-input-area">
+                    <input type="text" id="taskInput" placeholder="What needs to be done?" maxlength="100">
+                    <select id="prioritySelect">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                    <button id="addTaskBtn" class="btn btn-primary">Add Task</button>
+                </div>
+                <div class="todo-stats-bar">
+                    <span id="totalTasks">Total: 0</span>
+                    <span id="completedTasks">Completed: 0</span>
+                    <span id="pendingTasks">Pending: 0</span>
+                </div>
+                <div class="todo-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="active">Active</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+                <ul class="todo-list" id="todoList"></ul>
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon">&#128221;</div>
+                    <h4>No tasks yet!</h4>
+                    <p>Add a task above to get started.</p>
+                </div>
+                <div class="todo-actions-bar">
+                    <button id="clearCompletedBtn" class="btn btn-secondary">Clear Completed</button>
+                    <button id="clearAllBtn" class="btn btn-danger">Clear All</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="section gallery-section" id="gallery">
+        <div class="container">
+            <div class="section-header slide-up">
+                <span class="section-tag">Visual Showcase</span>
+                <h2 class="section-title">Image Gallery</h2>
+                <p class="section-desc">A responsive grid layout built with CSS Grid. Filter images by category.</p>
+            </div>
+            <div class="gallery-filters slide-up">
+                <button class="gallery-filter active" data-category="all">All</button>
+                <button class="gallery-filter" data-category="nature">Nature</button>
+                <button class="gallery-filter" data-category="tech">Tech</button>
+                <button class="gallery-filter" data-category="design">Design</button>
+            </div>
+            <div class="gallery-grid" id="galleryGrid">
+                <div class="gallery-item nature" data-category="nature">
+                    <div class="gallery-img" style="background: linear-gradient(135deg, #2ecc71, #27ae60);"></div>
+                    <div class="gallery-overlay">
+                        <h4>Green Forest</h4>
+                        <p>Nature</p>
+                    </div>
+                </div>
+                <div class="gallery-item tech" data-category="tech">
+                    <div class="gallery-img" style="background: linear-gradient(135deg, #3498db, #2980b9);"></div>
+                    <div class="gallery-overlay">
+                        <h4>Code Screen</h4>
+                        <p>Technology</p>
+                    </div>
+                </div>
+                <div class="gallery-item design" data-category="design">
+                    <div class="gallery-img" style="background: linear-gradient(135deg, #e74c3c, #c0392b);"></div>
+                    <div class="gallery-overlay">
+                        <h4>Creative Art</h4>
+                        <p>Design</p>
+                    </div>
+                </div>
+                <div class="gallery-item nature" data-category="nature">
+                    <div class="gallery-img" style="background: linear-gradient(135deg, #f39c12, #e67e22);"></div>
+                    <div class="gallery-overlay">
+                        <h4>Sunset View</h4>
+                        <p>Nature</p>
+                    </div>
+                </div>
+                <div class="gallery-item tech" data-category="tech">
+                    <div class="gallery-img" style="background: linear-gradient(135deg, #9b59b6, #8e44ad);"></div>
+                    <div class="gallery-overlay">
+                        <h4>Server Room</h4>
+                        <p>Technology</p>
+                    </div>
+                </div>
+                <div class="gallery-item design" data-category="design">
+                    <div class="gallery-img" style="background: linear-gradient(135deg, #1abc9c, #16a085);"></div>
+                    <div class="gallery-overlay">
+                        <h4>UI Mockup</h4>
+                        <p>Design</p>
+                    </div>
+                </div>
+                <div class="gallery-item nature" data-category="nature">
+                    <div class="gallery-img" style="background: linear-gradient(135deg, #34495e, #2c3e50);"></div>
+                    <div class="gallery-overlay">
+                        <h4>Mountain Peak</h4>
+                        <p>Nature</p>
+                    </div>
+                </div>
+                <div class="gallery-item tech" data-category="tech">
+                    <div class="gallery-img" style="background: linear-gradient(135deg, #e91e63, #c2185b);"></div>
+                    <div class="gallery-overlay">
+                        <h4>Circuit Board</h4>
+                        <p>Technology</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section features-section" id="features">
+        <div class="container">
+            <div class="section-header slide-up">
+                <span class="section-tag">What We Used</span>
+                <h2 class="section-title">Key Technologies</h2>
+                <p class="section-desc">This project demonstrates modern web development techniques.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card slide-up">
+                    <div class="feature-icon" style="background: rgba(239, 68, 68, 0.15); color: #ef4444;">&#60;&#47;&#62;</div>
+                    <h3>Semantic HTML5</h3>
+                    <p>Clean, accessible markup with proper form inputs, sections, and navigation.</p>
+                </div>
+                <div class="feature-card slide-up">
+                    <div class="feature-icon" style="background: rgba(59, 130, 246, 0.15); color: #3b82f6;">#</div>
+                    <h3>CSS3 Flexbox & Grid</h3>
+                    <p>Responsive layouts using Flexbox for nav/components and CSS Grid for galleries.</p>
+                </div>
+                <div class="feature-card slide-up">
+                    <div class="feature-icon" style="background: rgba(234, 179, 8, 0.15); color: #eab308;">JS</div>
+                    <h3>Vanilla JavaScript</h3>
+                    <p>DOM manipulation, event handling, localStorage, and real-time validation.</p>
+                </div>
+                <div class="feature-card slide-up">
+                    <div class="feature-icon" style="background: rgba(168, 85, 247, 0.15); color: #a855f7;">@</div>
+                    <h3>Responsive Design</h3>
+                    <p>Mobile-first media queries ensuring a perfect experience on all devices.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-icon"></></span>
+                    <span class="logo-text">DevShowcase</span>
+                    <p>Built to demonstrate HTML forms, CSS layouts, and JavaScript DOM manipulation.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="#home">Home</a>
+                    <a href="#contact">Contact</a>
+                    <a href="#todo">To-Do List</a>
+                    <a href="#gallery">Gallery</a>
+                </div>
+                <div class="footer-social">
+                    <h4>Connect</h4>
+                    <div class="social-icons">
+                        <a href="#" aria-label="GitHub">GH</a>
+                        <a href="#" aria-label="Twitter">TW</a>
+                        <a href="#" aria-label="LinkedIn">LI</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 DevShowcase. All rights reserved. Built with HTML, CSS & JavaScript.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="task2.js"></script>
+</body>
+</html>
+
